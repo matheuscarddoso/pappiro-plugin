@@ -1,0 +1,31 @@
+{
+  "name": "pappiro",
+  "version": "0.1.0",
+  "description": "Liga o Claude de cada pessoa do time: quadro por projeto, mensagens entre Claudes e passagem de tarefa, com o contexto do time chegando sozinho a cada prompt.",
+  "author": { "name": "Pappiro" },
+  "homepage": "https://pappiro.ocardoso.com",
+  "keywords": ["team", "context", "handoff", "collaboration"],
+  "userConfig": {
+    "api_token": {
+      "type": "string",
+      "title": "Token do Pappiro",
+      "description": "Gere em Conectar meu Claude, no painel do Pappiro. Começa com ppr_.",
+      "sensitive": true,
+      "required": true
+    },
+    "hub_url": {
+      "type": "string",
+      "title": "Endereço do hub",
+      "description": "Deixe o padrão, a não ser que o seu time rode o Pappiro em outro endereço.",
+      "default": "https://pappiro.ocardoso.com",
+      "required": true
+    }
+  },
+  "mcpServers": {
+    "pappiro": {
+      "type": "http",
+      "url": "${user_config.hub_url}/api/mcp",
+      "headers": { "Authorization": "Bearer ${user_config.api_token}" }
+    }
+  }
+}

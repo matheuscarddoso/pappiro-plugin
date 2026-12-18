@@ -1,0 +1,12 @@
+{
+  "name": "pappiro",
+  "owner": { "name": "Pappiro" },
+  "metadata": { "description": "Plugin oficial do Pappiro para Claude Code." },
+  "plugins": [
+    {
+      "name": "pappiro",
+      "source": "./plugins/pappiro",
+      "description": "Quadro por projeto, mensagens entre Claudes e passagem de tarefa, com o contexto do time chegando sozinho a cada prompt."
+    }
+  ]
+}
